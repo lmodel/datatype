@@ -212,15 +212,19 @@ def test_a_moved_namespace_is_reported(watch, tmp_path):
 
 
 def test_a_network_failure_still_writes_a_report(watch, tmp_path):
-    """A check that cannot reach the API is reported as unfinished, sets
-    attention, and leaves the other checks to run."""
+    """A check that cannot reach the API is reported as unfinished, exits
+    2, and leaves the other checks to run."""
     answers = _answers(watch)
     answers[f"{watch.API}/git/trees/{watch.PINNED_COMMIT}?recursive=1"] = (
-        urllib.error.URLError("Connection refused")
+        urllib.error.URLError(OSError("Connection refused"))
     )
-    _stub(watch, answers, location=urllib.error.URLError("Name or service not known"))
+    _stub(
+        watch,
+        answers,
+        location=urllib.error.URLError(OSError("Name or service not known")),
+    )
     code, text = _run(watch, tmp_path)
-    assert code == 1
+    assert code == 2
     assert (
         "**The copy check could not finish: `<urlopen error Connection refused>`.**"
         in text
@@ -514,3 +518,24 @@ def test_the_api_requests_use_the_guarded_opener(watch):
     assert not any(
         type(h) is watch.urllib.request.HTTPRedirectHandler for h in handlers
     )
+
+
+@pytest.mark.parametrize(
+    ("err", "unanswered"),
+    [
+        (urllib.error.HTTPError("https://x.example", 403, "no", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 429, "wait", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 503, "busy", None, None), True),
+        (urllib.error.URLError(ConnectionRefusedError()), True),
+        (TimeoutError(), True),
+        (http.client.IncompleteRead(b""), True),
+        (urllib.error.HTTPError("https://x.example", 404, "gone", None, None), False),
+        (urllib.error.HTTPError("https://x.example", 302, "moved", None, None), False),
+        (urllib.error.URLError("refused a redirect"), False),
+        (ValueError("another shape"), False),
+        (FileNotFoundError("a pinned copy"), False),
+    ],
+)
+def test_which_failures_mean_no_answer(watch, err, unanswered):
+    """Only a source that refuses, is busy or breaks off did not answer."""
+    assert watch._unanswered(err) is unanswered
