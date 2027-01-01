@@ -14,8 +14,10 @@ sources:
     title: the build
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T03:03:20Z"
+  at: "2027-01-01T13:54:38Z"
 status: draft
+dependsOn:
+  - https://w3id.org/lmodel/datatype/knowledge/workflows/knowledge-website
 ---
 
 # Documentation site

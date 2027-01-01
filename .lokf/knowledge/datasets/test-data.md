@@ -18,6 +18,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-10-31T18:04:29Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2027-01-01T13:54:38Z"
 ---
 
 # Test data and tests
