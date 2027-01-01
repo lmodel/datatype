@@ -1,5 +1,18 @@
 # Change Log
 
+## 2027-01-01
+
+* **Changed**: the librarian's own workflow concept now names its daily schedule and weekday gate, and the skill install from the pinned `ktl` package; `.github/workflows/knowledge-librarian.yaml` dropped `TRUST_LADDER_SKILLS_REF` and moved off a weekly cron.
+* **Changed**: the schedule reads 06:17 UTC; `.github/workflows/knowledge-registrar.yaml`'s cron line says so.
+* **Changed**: the workflow now runs daily, not weekly, and its jobs are `earlier`, `sync`, `lock` and `publish`, not `earlier`, `sync`, a `review` and `push-workflows`; `.github/workflows/knowledge-sync.yaml` says so.
+* **Changed**: the Copilot skill zip now attaches only once `KNOWLEDGE_M365_ENABLED` is true, and the release also carries an evidence table and, on a public repository, a build-provenance attestation per asset; `.github/workflows/knowledge-release.yaml` says so.
+* **Changed**: the trigger paths now name `SPEC.md` and an `exhibit.json` file too; `.github/workflows/knowledge-website.yaml` lists them.
+* **Changed**: the list of generated artefacts now names the RDF Turtle copy and the merged schema copy that `just gen-project` also writes, under `project/rdf/` and `project/linkml/`.
+* **Changed**: the release now carries two assets, the schema's adapt copy and the bundle zip, not three; `SECURITY.md` dropped the Copilot skill zip from that line. Added `references` to the eight workflows `SECURITY.md`'s table names.
+* **Changed**: added `dependsOn` to Knowledge website, the workflow the body already names as what builds and publishes the site.
+* **Changed**: added `references` to Upstream watch, the workflow the body already names as what runs the pin check.
+* **Changed**: added `references` to Semantic release and Knowledge Release, the workflows the body already names as what tags, publishes and dispatches the release.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.

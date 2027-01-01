@@ -11,13 +11,13 @@ sources:
     title: the header comment, the on key and the jobs
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T03:03:20Z"
+  at: "2027-01-01T13:54:38Z"
 status: draft
 ---
 
 # Knowledge website (knowledge-website.yaml)
 
-`.github/workflows/knowledge-website.yaml` is the workflow named "Knowledge website". It is a copy of the ktl-website template. It runs every Monday at 05:23 UTC and by hand. It also runs on a push or a pull request that touches `website/`, `ktl-website/`, `.lokf/`, `knowledge_bundle/`, the README, `docs/`, `.assets/`, the changelog, `.linkml/`, a schema under `src/*/schema/`, this workflow or the knowledge federation workflow.[^knowledge-website.yaml]
+`.github/workflows/knowledge-website.yaml` is the workflow named "Knowledge website". It is a copy of the ktl-website template. It runs every Monday at 05:23 UTC and by hand. It also runs on a push or a pull request that touches `website/`, `ktl-website/`, `.lokf/`, `knowledge_bundle/`, the README, `SPEC.md`, `docs/`, `.assets/`, the changelog, `.linkml/`, a schema under `src/*/schema/`, an `exhibit.json` file, this workflow or the knowledge federation workflow.[^knowledge-website.yaml]
 
 Its `build` job runs with `contents: read`, and a push builds on the default branch only. The job checks out the whole history, sets up uv and runs `website/scripts/build.sh`. That script runs `lokf export` and `gen-doc`, builds the site with Hugo and Pagefind, cleans its raw HTML and checks its links. The job then uploads `website/dist` as the Pages artifact.[^knowledge-website.yaml]
 

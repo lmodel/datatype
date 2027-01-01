@@ -17,8 +17,10 @@ sources:
     title: Leave upstream/ as the AGLDWG published it
 generated:
   by: process:ktl-librarian
-  at: "2026-10-31T18:02:18Z"
+  at: "2027-01-01T13:54:38Z"
 status: draft
+references:
+  - https://w3id.org/lmodel/datatype/knowledge/workflows/upstream-watch
 ---
 
 # Update the upstream pins
